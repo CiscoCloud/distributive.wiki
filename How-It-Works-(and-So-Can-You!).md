@@ -29,13 +29,14 @@ These thunks are created by thunk constructors - the functions in `filesystem.go
 
 ``` go
 func greaterThanSeven(i int) Thunk {
-	return func() (exitCode int, exitMessage string) {
-		if i > 7 {
-			return 0, ""
-		}
-                // genericError returns 1, and an error message according to verbosity
-		return genericError("Given number not greater than seven", fmt.Sprint(7), fmt.Sprint(i))
-	}
+    return func() (exitCode int, exitMessage string) {
+        if i > 7 {
+            return 0, ""
+        }
+        msg := "Given number not greater than seven"
+        // genericError returns 1, and an error message according to verbosity
+        return genericError(msg, fmt.Sprint(7), fmt.Sprint(i))
+    }
 }
 
 ```
