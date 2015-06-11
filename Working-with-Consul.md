@@ -12,3 +12,5 @@ Here's an example configuration file for a Distributive/Consul health check:
   }
 }
 ```
+
+After properly configuring Consul, simply ensure that Distributive is installed (as outlined in the README) at the appropriate path and that your checklist file gets copied to your nodes. 
