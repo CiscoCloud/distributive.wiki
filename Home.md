@@ -1,6 +1,6 @@
 Welcome to the distributive wiki!
 
-For a quick overview, please view the [README](https://github.com/CiscoCloud/distributive/blob/master/README.md)
+For a quick overview, please view the [README](https://github.com/CiscoCloud/distributive/blob/master/README.md).
 
 For more detailed information, please view any of the following pages:
  * [Checks and Checklists](https://github.com/CiscoCloud/distributive/wiki/Checks-and-Checklists)
