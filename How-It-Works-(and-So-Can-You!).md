@@ -13,6 +13,6 @@ Checks are represented internally as a struct. Its fields mirror the JSON fields
 type Thunk func() (exitCode int, exitMessage string)
 ```
 
-These thunks are created by thunk constructors - the functions in `filesystem.go`, `network.go`, `packages.go`, etc. These thunk constructors use a variety of Go standard library functions, homebrewed methods, and general utilities from `thunk-utils` to actually perform a check and return the appropriate output. 
+These thunks are created by thunk constructors - the functions in `filesystem.go`, `network.go`, `packages.go`, etc. These thunk constructors use a variety of Go standard library functions, homebrewed methods, and general utilities from `thunk-utils` to actually perform a check and return the appropriate output. They are the functions that use a check's `Parameters` field. 
 
 A checklist is constructed from JSON using Unmarshall as well. Its checklist is then populated with the appropriate checks, each with its own thunks. The checklist is then run, generating a report that includes details from every single check, depending on verbosity level and whether or not the check failed. Ultimately, every check is run and the report is output to stdout. 
