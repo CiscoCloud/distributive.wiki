@@ -2,6 +2,8 @@ We work hard to ensure that contribution to our project is easy. All of our code
 
 Code Architecture
 =================
+**Note: This is actually all being changed, currently. https://github.com/CiscoCloud/distributive/issues/17**
+
 `main.go` is where the real action is. It defines how checks are read from JSON, the construction of a checklist, how the checklist is run, and how to output results. 
 
 Checks are represented internally as a struct. Its fields mirror the JSON fields (they have to - the fields are directly filled using Unmarshall), except for one extra: `Fun`. 
