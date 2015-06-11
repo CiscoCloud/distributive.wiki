@@ -1,13 +1,16 @@
-Distributive checks are written in an extraordinarily simple JSON structure. Samples are aviailible in the [samples/ folder](https://github.com/CiscoCloud/distributive/tree/master/samples). 
+Distributive checks are written in an extraordinarily simple JSON structure. Samples are aviailible in the [samples/ folder](https://github.com/CiscoCloud/distributive/tree/master/samples).
 
 General structure
 =================
 
-A checklist is a single JSON file. It contains a list of logically grouped checks (according to the software they examine, for instance). Checklists have the following fields: 
+A checklist is a single JSON file. It contains a list of logically grouped checks (according to the software they examine, for instance). Checklists have the following fields:
 
- * `"Name"` : string : Descriptive, human readable name (optional, but recommended)
- * `"Notes"` : string : Human-readable description of this checklist (optional, not used by Distributive).
- * `"Checklist"` : [check] : List of checks to be run, with a structure as outlined below
+ * `"Name"`
+ * Description:  string : Descriptive, human readable name (optional, but recommended)
+ * `"Notes"`
+ * Description:  string : Human-readable description of this checklist (optional, not used by Distributive).
+ * `"Checklist"`
+ * Description:  [check] : List of checks to be run, with a structure as outlined below
 
 A truncated example:
 ``` json
@@ -25,9 +28,11 @@ The Details
 
 This section contains an outline of every single check that Distributive provides. For information on how to create new checks, please see THIS PAGE.
 
-Every entry in a checklist has the following fields: 
- * `"Check"` : string : Type of check to be run
- * `"Parameters"` : [string] : Parameters to pass to the check
+Every entry in a checklist has the following fields:
+ * `"Check"`
+ * Description:  string : Type of check to be run
+ * `"Parameters"`
+ * Description:  [string] : Parameters to pass to the check
 
 Every check can also have a `"Name"` and `"Notes"`, as described above.
 
@@ -45,17 +50,17 @@ Filesystem
 ----------
 `"file"`
  * Description: Is there a file at this path?
- * Inputs: 
+ * Inputs:
     - Path to file
 
 `"directory"`
  * Description: Is there a directory at this path?
- * Inputs: 
+ * Inputs:
     - Path to directory
 
 `"symlink`
  * Description: Is there a symbolic link at this path?
- * Inputs: 
+ * Inputs:
     - Path to symlink
 
 `"checksum"`
@@ -77,7 +82,7 @@ Supported package managers for checks `"installed"`, and `"repoExistsURI"` are `
  * Dependencies: `yum` | `dpkg` | `pacman`
 
 `"repoExists"`
- * Description: Does the configuration file for this package manager specify this repo? This check reads configuration files depending on the package manager specified. 
+ * Description: Does the configuration file for this package manager specify this repo? This check reads configuration files depending on the package manager specified.
  * Inputs:
     - Name of package manager: yum | dpkg | pacman
     - Name of repo
@@ -85,7 +90,7 @@ Supported package managers for checks `"installed"`, and `"repoExistsURI"` are `
 
 `"repoExistsURI"`
  * Description: Does the configuration file for this package manager specify  this repo?
- * Inputs: 
+ * Inputs:
     - Name of package manager: yum | dpkg | pacman
     - URI of repo. Either in the form of a URL or a path.
  * Dependencies: `yum` | `dpkg` | `pacman`
@@ -101,7 +106,7 @@ Network
 
 `"port"`
  * Description: Is this port in an open state? Reads from `/proc/net/tcp`
- * Inputs: 
+ * Inputs:
     - Port number (must be parseable as base 10 integer, of <64 bit width)
 
 `"interface"`
@@ -115,53 +120,185 @@ Network
     - Interface name
 
 `"ip4"`
- * Description: Does this interface have the specified IP address (two parameters)?
+ * Description: Does this interface have the specified IP address?
+ * Inputs:
+    - Interface name
+    - IPv4 address
 
+`"ip6"`
+ * Description: Does this interface have the specified IP address?
+ * Inputs:
+    - Interface name
+    - IPv6 address
 
-`"ip6"` : Does this interface have the specified IP address (two parameters)?
+`"gateway"`
+ * Description: Does the default gateway have the specified IP address?
+ * Inputs:
+    - IPv4 address
 
-`"gateway"` : Does the default gateway have the specified IP address?
-`"gatewayInterface"` : Is the default gateway operating on this interface?
-`"TCP"` : Can this host be reached via a TCP connection?
-`"UDP"` : Can this host be reached via a UDP connection?
-`"tcpTimeout"` : Can this host be reached via a TCP connection before a set timeout?
-`"udpTimeout"` : Can this host be reached via a UDP connection before a set timeout?
+`"gatewayInterface"`
+ * Description: Is the default gateway operating on this interface?
+ * Inputs:
+    - Interface name
+
+`"TCP"`
+ * Description: Can this host be reached via a TCP connection?
+ * Inputs:
+    - Hostname/IP address (with port number)
+
+`"UDP"`
+ * Description:  Can this host be reached via a UDP connection?
+ * Inputs:
+    - Hostname/IP address (with port number)
+
+`"tcpTimeout"`
+ * Description:  Can this host be reached via a TCP connection before a set timeout?
+ * Inputs:
+    - Hostname/IP address (with port number)
+    - Timeout, expressed as a string (per Golang's time.ParseDuration)
+
+`"udpTimeout"`
+ * Description:  Can this host be reached via a UDP connection before a set timeout?
+ * Inputs:
+    - Hostname/IP address (with port number)
+    - Timeout, expressed as a string (per Golang's time.ParseDuration)
 
 Users and Groups
 ----------------
 
 For all of the following checks, the user can either be specified by their
 username or by their UID. Except `"userInGroup"`, which requires a username.
+Several of the group-related checks read from `/etc/group`.
 
- * `"groupExists"` : Does a group by this name exist on the host?
- * `"groupId"` : Does a group by this name have this group id?
- * `"userInGroup"` : Is this user a member of this group?
- * `"userExists"` : Does this user exist?
- * `"userHasUID"` : Does this user have this UID?
- * `"userHasGID"` : Does this user have this primary GID?
- * `"userHasUsername"` : Does this user have this username?
- * `"userHasName"` : Does this user have this name?
- * `"userHasHomeDir"` : Is this the path of this user's home directory?
+`"groupExists"`
+ * Description:  Does a group by this name exist on the host?
+ * Inputs:
+    - Group name
+
+`"groupId"`
+ * Description:  Does a group by this name have this group id?
+ * Inputs:
+    - Group name
+    - GID (must be parseable as base 10 integer, of <64 bit width)
+
+`"userInGroup"`
+ * Description:  Is this user a member of this group?
+ * Inputs:
+    - Username
+    - Group name
+
+`"userExists"`
+ * Description:  Does this user exist?
+ * Inputs:
+    - Username | UID
+
+`"userHasUID"`
+ * Description:  Does this user have this UID?
+ * Inputs:
+    - Username | UID
+    - UID
+
+`"userHasGID"`
+ * Description:  Does this user have this primary GID?
+ * Inputs:
+    - Username | UID
+    - GID
+
+`"userHasUsername"`
+ * Description:  Does this user have this username?
+ * Inputs:
+    - Username | UID
+    - Username
+
+`"userHasName"`
+ * Description:  Does this user have this name?
+ * Inputs:
+    - Username | UID
+    - Name
+
+`"userHasHomeDir"`
+ * Description:  Is this the path of this user's home directory?
+ * Inputs:
+    - Username | UID
+    - Path to home dir
 
 Systemctl
 ---------
 
- * `"systemctlLoaded"` : Is this service loaded?
- * `"systemctlActive"` : Is this service active?
- * `"systemctlSockPath"` : Is the sock at this path registered with systemd?
- * `"systemctlSockUnit"` : Is the sock with this unit registered with systemd?
- * `"systemctlTimer"` : Is this timer active?
- * `"systemctlTimerLoaded"` : Is this timer loaded?
- * `"systemctlUnitFileStatus"` : Does this unit file have this status?
+All of the below depend on `systemd` and `systemctl` (obviously).
+
+`"systemctlLoaded"`
+ * Description:  Is this service loaded?
+ * Inputs:
+    - Unit name
+
+`"systemctlActive"`
+ * Description:  Is this service active?
+ * Inputs:
+    - Unit name
+
+`"systemctlSockPath"`
+ * Description:  Is the socket at this path registered with systemd?
+ * Inputs:
+    - Path to socket
+
+`"systemctlSockUnit"`
+ * Description:  Is the sock with this unit registered with systemd?
+ * Inputs:
+    - Unit name
+
+`"systemctlTimer"`
+ * Description:  Is this timer active?
+ * Inputs:
+    - Timer unit name
+
+`"systemctlTimerLoaded"`
+ * Description:  Is this timer loaded?
+ * Inputs:
+    - Timer unit name
+
+`"systemctlUnitFileStatus"`
+ * Description:  Does this unit file have this status?
+ * Inputs:
+    - Unit file
+    - Status: enabled | disabled | static
+
 
 Miscellaneous
 -----------
 
- * `"command"` : Run a shell command.
- * `"running"` : Is this service running on the server?
- * `"temp"` : Does the CPU temp exceed this integer (Celcius)?
- * `"module"` : Is this kernel module activated?
- * `"kernelParameter"` : Is this kernel parameter specified?
- * `"dockerImage"` : Does this Docker image exist on the host?
- * `"dockerRunning"` : Is this Docker container running (must include version,
- e.g. user/container:latest)?
+`"command"`
+ * Description:  Run a shell command. Has non-zero exit code when the command
+ has a non-zero exit code.
+ * Inputs:
+    - Command to be run
+
+`"running"`
+ * Description:  Is this program running on the server? Reads from `ps aux`.
+ * Inputs:
+    - Program name
+
+`"temp"`
+ * Description:  Does the CPU temp exceed this integer (Celcius)?
+ * Inputs:
+    - Temperature in degrees celcius (must be parseable as base 10 integer, of <64 bit width)
+
+`"module"`
+ * Description:  Is this kernel module activated?
+ * Inputs:
+    - Module name
+
+`"kernelParameter"`
+ * Description:  Is this kernel parameter specified?
+ * Inputs:
+    - Parameter name
+
+`"dockerImage"`
+ * Description:  Does this Docker image exist on the host?
+ * Inputs:
+    - Image name
+
+`"dockerRunning"`
+ * Description:  Is this Docker container running (must include version, e.g. user/container:latest)?
+ * Inputs:
+    - Container name (including version number)
