@@ -99,19 +99,33 @@ Supported package managers for checks `"installed"`, and `"repoExistsURI"` are `
 Network
 -------
 
- * `"port"` : Is this port in an open state?
- * `"interface"` : Does this network interface exist?
- * `"up"` : Is this network interface up?
- * `"ip4"` : Does this interface have the specified IP address (two parameters)?
- * `"ip6"` : Does this interface have the specified IP address (two parameters)?
- * `"gateway"` : Does the default gateway have the specified IP address?
- * `"gatewayInterface"` : Is the default gateway operating on this interface?
- * `"TCP"` : Can this host be reached via a TCP connection?
- * `"UDP"` : Can this host be reached via a UDP connection?
- * `"tcpTimeout"` : Can this host be reached via a TCP connection before a set
- timeout?
- * `"udpTimeout"` : Can this host be reached via a UDP connection before a set
- timeout?
+`"port"`
+ * Description: Is this port in an open state? Reads from `/proc/net/tcp`
+ * Inputs: 
+    - Port number (must be parseable as base 10 integer, of <64 bit width)
+
+`"interface"`
+ * Description: Does this network interface exist?
+ * Inputs:
+    - Interface name
+
+`"up"`
+ * Description: Is this network interface up?
+ * Inputs:
+    - Interface name
+
+`"ip4"`
+ * Description: Does this interface have the specified IP address (two parameters)?
+
+
+`"ip6"` : Does this interface have the specified IP address (two parameters)?
+
+`"gateway"` : Does the default gateway have the specified IP address?
+`"gatewayInterface"` : Is the default gateway operating on this interface?
+`"TCP"` : Can this host be reached via a TCP connection?
+`"UDP"` : Can this host be reached via a UDP connection?
+`"tcpTimeout"` : Can this host be reached via a TCP connection before a set timeout?
+`"udpTimeout"` : Can this host be reached via a UDP connection before a set timeout?
 
 Users and Groups
 ----------------
