@@ -4,7 +4,19 @@ Code Architecture
 =================
 `main.go` is where the real action is. It defines how checks are read from JSON, the construction of a checklist, how the checklist is run, and how to output results. 
 
-Checks are represented internally as a struct. Its fields mirror the JSON fields (they have to - the fields are directly filled using Unmarshall), except for one extra: `Thunk`. In functional programming, a thunk is a promise to compute something later, and that is exactly what a Check's `Thunk` provides. From the code:
+Checks are represented internally as a struct. Its fields mirror the JSON fields (they have to - the fields are directly filled using Unmarshall), except for one extra: `Fun`. 
+``` go
+// Check is a struct for a unified interface for health checks
+// It passes its check-specific fields to that check's Thunk constructor
+type Check struct {
+	Name, Notes string
+	Check       string // type of check to run
+	Parameters  []string
+	Fun         Thunk
+}
+```
+
+In functional programming, a thunk is a promise to compute something later, and that is exactly what a Check's `Thunk` provides. From the code:
 
 ``` go
 // Thunk is the type of function that runs without parameters and returns
