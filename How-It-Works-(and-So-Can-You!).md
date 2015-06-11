@@ -27,7 +27,7 @@ type Thunk func() (exitCode int, exitMessage string)
 
 These thunks are created by thunk constructors - the functions in `filesystem.go`, `network.go`, `packages.go`, etc. These thunk constructors use a variety of Go standard library functions, homebrewed methods, and general utilities from `thunk-utils` to actually perform a check and return the appropriate output. They are the functions that use a check's `Parameters` field. Here is a simple thunk constructor that takes one argument: 
 
-```
+``` go
 func greaterThanSeven(i int) Thunk {
 	return func() (exitCode int, exitMessage string) {
 		if i > 7 {
