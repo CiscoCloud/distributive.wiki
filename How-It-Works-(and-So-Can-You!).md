@@ -1,1 +1,11 @@
-We work hard to ensure that contribution to our project is easy. All of our code is commented extensively. We attempt to provide complete and clear documentation and samples. If you have any questions about how the program is architectured or what some code does, please don't hesitate to ask. We use Github to develop Distributive out in the open, so issues and pull requests are more than welcome.
+We work hard to ensure that contribution to our project is easy. All of our code is commented extensively. If you have any questions about how the program is architectured or what some code does, please don't hesitate to ask. We use Github to develop Distributive out in the open, so issues and pull requests are more than welcome.
+
+Code Architecture
+=================
+`main.go` is where the real action is. It defines how checks are read from JSON, the construction of a checklist, how the checklist is run, and how to output results. 
+
+Checks are represented internally as a struct. Its fields mirror the JSON fields (they have to - the fields are directly filled using Unmarshall), except for one extra: `Thunk`. In functional programming, a thunk is a promise to compute something later, and that is exactly what a Check's `Thunk` provides. It is a method that has no parameters, and returns an exit code (int) and exit message (string), based on whether or not the check succeeds. 
+
+These thunks are created by thunk constructors - the functions in `filesystem.go`, `network.go`, `packages.go`, etc. These thunk constructors use a variety of Go standard library functions, homebrewed methods, and general utilities from `thunk-utils` to actually perform a check and return the appropriate output. 
+
+A checklist is constructed from JSON using Unmarshall as well. Its checklist is then populated with the appropriate checks, each with its own thunks. The checklist is then run, generating a report that includes details from every single check, depending on verbosity level and whether or not the check failed. Ultimately, every check is run and the report is output to stdout. 
