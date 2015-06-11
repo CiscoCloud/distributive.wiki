@@ -4,5 +4,5 @@ For a quick overview, please view the [README](https://github.com/CiscoCloud/dis
 
 For more detailed information, please view any of the following pages:
  * [Checks and Checklists](https://github.com/CiscoCloud/distributive/wiki/Checks-and-Checklists)
- * Working with Consul
+ * [Working with Consul](https://github.com/CiscoCloud/distributive/wiki/Working-with-Consul)
  * How It Works (and So Can You!)
