@@ -1,4 +1,4 @@
-Welcome to the distributive wiki!
+Welcome to the Distributive wiki!
 
 For a quick overview, please view the [README](https://github.com/CiscoCloud/distributive/blob/master/README.md).
 

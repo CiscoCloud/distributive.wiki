@@ -299,6 +299,12 @@ Miscellaneous
     - Image name
 
 `"dockerRunning"`
- * Description:  Is this Docker container running (must include version, e.g. user/container:latest)?
+ * Description: Is this Docker container running (must include version, e.g. user/container:latest)?
  * Inputs:
     - Container name (including version number)
+
+`"phpConfig"`
+ * Description: Does this PHP variable have this value?
+ * Inputs:
+    - Variable name
+    - Expected value
