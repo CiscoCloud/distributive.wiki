@@ -86,7 +86,7 @@ Filesystem
  * Description: Is disk usage below this percentage?
  * Inputs:
     - Path to check (e.g., "/" or "/mnt/my-disk")
-    - Maximum acceptable disk usage percent (must be parseable as base 10 integer, of <64 bit width)
+    - Maximum acceptable disk usage, a percentage (must be parseable as base 10 integer, of <64 bit width)
 
 Packages
 --------
@@ -326,3 +326,18 @@ Miscellaneous
  * Inputs:
     - Variable name
     - Expected value
+
+`"memoryUsage"`
+ * Description: Is the memory usage below this threshold?
+ * Inputs:
+    - Maximum acceptable memory usage, a percentage (must be parseable as base 10 integer, of <64 bit width)
+
+`"swapUsage"`
+ * Description: Is the swap usage below this threshold?
+ * Inputs:
+    - Maximum acceptable swap usage, a percentage (must be parseable as base 10 integer, of <64 bit width)
+
+`"cpuUsage"`
+ * Description: Is the CPU usage below this threshold?
+ * Inputs:
+    - Maximum acceptable CPU usage, a percentage (must be parseable as base 10 integer, of <64 bit width)
