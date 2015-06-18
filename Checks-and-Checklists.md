@@ -70,6 +70,24 @@ Filesystem
     - Expected value (original, valid checksum)
     - Path to file
 
+`"permissions"`
+ * Description: Do this file's Unix permisisons match the given string?
+ * Inputs:
+    - Path to file
+    - Permissions string (in the form "-rwxrwxrwx", e.g. "-rw-r-----")
+
+`"fileContains"`
+ * Description: Does this file match against this regex?
+ * Inputs:
+    - Path to file
+    - Golang regular expression
+
+`"diskUsage"`
+ * Description: Is disk usage below this percentage?
+ * Inputs:
+    - Path to check (e.g., "/" or "/mnt/my-disk")
+    - Maximum acceptable disk usage percent (must be parseable as base 10 integer, of <64 bit width)
+
 Packages
 --------
 
@@ -296,12 +314,12 @@ Miscellaneous
 `"dockerImage"`
  * Description:  Does this Docker image exist on the host?
  * Inputs:
-    - Image name
+    - Image name, as presented by `docker ps -a`.
 
 `"dockerRunning"`
  * Description: Is this Docker container running (must include version, e.g. user/container:latest)?
  * Inputs:
-    - Container name (including version number)
+    - Container name (optionally including version number)
 
 `"phpConfig"`
  * Description: Does this PHP variable have this value?
