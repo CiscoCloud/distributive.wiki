@@ -165,21 +165,27 @@ Network
     - Hostname/IP address (with port number)
 
 `"UDP"`
- * Description:  Can this host be reached via a UDP connection?
+ * Description: Can this host be reached via a UDP connection?
  * Inputs:
     - Hostname/IP address (with port number)
 
 `"tcpTimeout"`
- * Description:  Can this host be reached via a TCP connection before a set timeout?
+ * Description: Can this host be reached via a TCP connection before a set timeout?
  * Inputs:
     - Hostname/IP address (with port number)
     - Timeout, expressed as a string (per Golang's time.ParseDuration)
 
 `"udpTimeout"`
- * Description:  Can this host be reached via a UDP connection before a set timeout?
+ * Description: Can this host be reached via a UDP connection before a set timeout?
  * Inputs:
     - Hostname/IP address (with port number)
     - Timeout, expressed as a string (per Golang's time.ParseDuration)
+
+`"responseMatches"`
+ * Description: Does the response from this server match this regexp?
+ * Inputs:
+    - Host, of the form "http://google.com:80"
+    - Golang regexp to match against
 
 Users and Groups
 ----------------
@@ -290,6 +296,12 @@ Miscellaneous
  has a non-zero exit code.
  * Inputs:
     - Command to be run
+
+`"commandOutputMatches"`
+ * Description: Run a shell command, and check whether its output is matched by the given regexp.
+ * Inputs:
+    - Command to be run
+    - Golang regexp to match against
 
 `"running"`
  * Description:  Is this program running on the server? Reads from `ps aux`.
