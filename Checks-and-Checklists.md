@@ -97,21 +97,21 @@ Supported package managers for checks `"installed"`, and `"repoExistsURI"` are `
  * Description: Is this package installed on the server?
  * Inputs:
     - Name of package
- * Dependencies: `yum` | `dpkg` | `pacman`
+ * Dependencies: `apt` | `apt` | `pacman`
 
 `"repoExists"`
- * Description: Does the configuration file for this package manager specify this repo? This check reads configuration files depending on the package manager specified.
+ * Description: Is this repo active?
  * Inputs:
-    - Name of package manager: yum | dpkg | pacman
-    - Name of repo
- * Dependencies: `yum` | `dpkg` | `pacman`
+    - Name of package manager: yum | apt | pacman
+    - Name of repo (given as a Golang regexp)
+ * Dependencies: `yum` | `apt` | `pacman`
 
 `"repoExistsURI"`
  * Description: Does the configuration file for this package manager specify  this repo?
  * Inputs:
-    - Name of package manager: yum | dpkg | pacman
+    - Name of package manager: apt | pacman
     - URI of repo. Either in the form of a URL or a path.
- * Dependencies: `yum` | `dpkg` | `pacman`
+ * Dependencies: `apt` | `pacman`
 
 `"pacmanIgnore"`
  * Description: Is this package listed in `pacman`'s configuration's IgnorePkg field?
@@ -316,10 +316,20 @@ Miscellaneous
  * Inputs:
     - Image name, as presented by `docker ps -a`.
 
+`"dockerImageRegexp"`
+ * Description:  Just like `"dockerImage"`, but with a Golang regexp match
+ * Inputs:
+    - Image name, as presented by `docker ps -a`, as a Golang regexp
+
 `"dockerRunning"`
  * Description: Is this Docker container running (must include version, e.g. user/container:latest)?
  * Inputs:
     - Container name (optionally including version number)
+
+`"dockerRunningRegexp"`
+ * Description: Just like `"dockerRunning"`, but with a Golang regexp match
+ * Inputs:
+    - Container name (optionally including version number), as a Golang regexp
 
 `"phpConfig"`
  * Description: Does this PHP variable have this value?
