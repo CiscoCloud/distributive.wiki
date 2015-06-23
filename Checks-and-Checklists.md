@@ -187,6 +187,13 @@ Network
     - Host, of the form "http://google.com:80"
     - Golang regexp to match against
 
+`"responseMatchesInsecure"`
+ * Description: Just like `"responseMatches"`, but it doesn't verify the TLS/SSL
+ certificate of the server.
+ * Inputs:
+    - Host, of the form "http://google.com:80"
+    - Golang regexp to match against
+
 Users and Groups
 ----------------
 
