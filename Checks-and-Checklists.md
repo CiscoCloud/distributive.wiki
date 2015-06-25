@@ -91,7 +91,7 @@ Filesystem
 Packages
 --------
 
-Supported package managers for checks `"installed"`, and `"repoExistsURI"` are `yum`, `apt`, and `pacman`. Only `pacman` and `yum` are supported for `"repoExists"`.
+Supported package managers for checks `"installed"`, and `"repoExistsURI"` are `yum`, `apt`, and `pacman`. Only `pacman` and `yum` are supported for `"repoExists"`. Currently, `"repoExists"` is having some difficult errors with `yum`.
 
 `"installed"`
  * Description: Is this package installed on the server?
