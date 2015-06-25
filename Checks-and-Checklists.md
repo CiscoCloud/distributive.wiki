@@ -97,7 +97,7 @@ Supported package managers for checks `"installed"`, and `"repoExistsURI"` are `
  * Description: Is this package installed on the server?
  * Inputs:
     - Name of package
- * Dependencies: `apt` | `apt` | `pacman`
+ * Dependencies: `yum` | `apt` | `pacman`
 
 `"repoExists"`
  * Description: Is this repo active?
