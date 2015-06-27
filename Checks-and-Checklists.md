@@ -341,9 +341,16 @@ Miscellaneous
     - Image name, as presented by `docker ps -a`, as a Golang regexp
 
 `"dockerRunning"`
- * Description: Is this Docker container running (must include version, e.g. user/container:latest)?
+ * Description: Is this Docker container running?
  * Inputs:
-    - Container name (optionally including version number)
+    - Container name (optionally including version number, e.g. user/container:latest)
+
+`"dockerRunningAPI"`
+ * Description: Similar to dockerRunning, but retrieves information from the
+ Docker API socket. This is more reliable.
+ * Inputs:
+    - Path to docker API socket
+    - Container name (optionally including version number, e.g. user/container:latest)
 
 `"dockerRunningRegexp"`
  * Description: Just like `"dockerRunning"`, but with a Golang regexp match
