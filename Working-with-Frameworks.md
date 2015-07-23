@@ -8,14 +8,16 @@ Here's an example configuration file for a Distributive/Consul health check:
   "service": {
     "name": "Distributive",
     "check": {
-      "script": "/path/to/distributive -f /path/to/checklist.json",
+      "script": "/path/to/distributive -f /path/to/checklist.json -d ''",
       "interval": "10m"
     }
   }
 }
 ```
 
-After properly configuring Consul, simply ensure that Distributive is installed (as outlined in the README) at the appropriate path and that your checklist file gets copied to your nodes.
+After properly configuring Consul, simply ensure that Distributive is installed
+(as outlined in the README) at the appropriate path and that your checklist file
+gets copied to your nodes.
 
 ## Kubernetes
 

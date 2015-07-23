@@ -1,9 +1,13 @@
-Distributive checks are written in an extraordinarily simple JSON structure. Samples are aviailible in the [samples/ folder](https://github.com/CiscoCloud/distributive/tree/master/samples).
+Distributive checks are written in an extraordinarily simple JSON structure.
+Samples are aviailible in the
+[samples/ folder](https://github.com/CiscoCloud/distributive/tree/master/samples).
 
 General structure
 =================
 
-A checklist is a single JSON file. It contains a list of logically grouped checks (according to the software they examine, for instance). Checklists have the following fields:
+A checklist is a single JSON file. It contains a list of logically grouped
+checks (according to the software they examine, for instance). Checklists have
+the following fields:
 
  * `"Name"`
  * Description:  string : Descriptive, human readable name (optional, but recommended)
@@ -91,7 +95,10 @@ Filesystem
 Packages
 --------
 
-Supported package managers for checks `"installed"`, and `"repoExistsURI"` are `yum`, `apt`, and `pacman`. Only `pacman` and `yum` are supported for `"repoExists"`. Currently, `"repoExists"` is having some difficult errors with `yum`.
+Supported package managers for checks `"installed"`, and `"repoExistsURI"` are
+`yum`, `apt`, and `pacman`. Only `pacman` and `yum` are supported for
+`"repoExists"`. Currently, `"repoExists"` is having some difficult errors with
+`yum`.
 
 `"installed"`
  * Description: Is this package installed on the server?
@@ -121,6 +128,9 @@ Supported package managers for checks `"installed"`, and `"repoExistsURI"` are `
 
 Network
 -------
+
+Several of these checks rely on the `route` command, which is usually installed
+on most Linux distros, but might not be on a very minimal installation.
 
 `"port"`
  * Description: Is this port in an open state? Reads from `/proc/net/tcp`
