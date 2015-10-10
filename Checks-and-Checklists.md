@@ -448,14 +448,6 @@ Parameters:
 Example parameters:
 - /var/lib/docker.sock, /new/striped.sock
 
-#### SystemctlSockUnit
-Description: Is a socket registered with this unit?
-Parameters:
-- Unit (string): Name of systemd unit
-
-Example parameters:
-- TODO
-
 #### SystemctlTimer
 Description: Is a timer by this name running?
 Parameters:
