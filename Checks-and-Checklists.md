@@ -54,6 +54,7 @@ Checks
 ======
 
 
+
 ## docker.go
 #### DockerImage
 Description: Is this Docker image present?
@@ -126,14 +127,15 @@ Example parameters:
 Description: Does this file match the expected checksum when using the specified
 algorithm?
 Parameters:
-- Algorithm (string): MD5 | SHA1 | SHA224 | SHA256 | SHA384 | SHA512
+- Algorithm (string): MD5 | SHA1 | SHA224 | SHA256 | SHA384 | SHA512 |
 
+SHA3224 | SHA3256 | SHA3384 | SHA3512
 - Expected checksum (checksum/string)
 
 - Path (filepath): Path to file to check the checksum of
 
 Example parameters:
-- SHA1, SHA224, SHA256, SHA384, SHA512
+- MD5, SHA1, SHA224, SHA256, SHA384, SHA512, SHA3224, SHA3256, SHA3384,
 
 - d41d8cd98f00b204e9800998ecf8427e, c6cf669dbd4cf2fbd59d03cc8039420a48a037fe
 
@@ -245,7 +247,7 @@ Depedencies:
 
 
 ## network.go
-#### port
+#### Port
 Description: Is this port open?
 Parameters:
 - Number (uint16): Port number (decimal)
@@ -256,6 +258,30 @@ Example parameters:
 Dependencies:
 - /proc/net/tcp
 
+- /proc/net/udp
+
+#### PortTCP
+Description: Is this port open on the TCP protocol?
+Parameters:
+- Number (uint16): Port number (decimal)
+
+Example parameters:
+- 80, 8080, 8500, 5050
+
+Dependencies:
+- /proc/net/tcp
+
+#### PortUDP
+Description: Is this port open on the UDP protocol?
+Parameters:
+- Number (uint16): Port number (decimal)
+
+Example parameters:
+- 80, 8080, 8500, 5050
+
+Dependencies:
+- /proc/net/udp
+
 #### InterfaceExists
 Description: Does this interface exist?
 Parameters:
@@ -264,7 +290,7 @@ Parameters:
 Example parameters:
 - lo, wlp1s0, docker0
 
-#### up
+#### Up
 Description: Is this interface up?
 Parameters:
 - Name (string): name of the interface
@@ -441,7 +467,7 @@ Example parameters:
 - TODO
 
 #### SystemctlSockListening
-Description: Is systemd socket in the LISTEN state?
+Description: Is the systemd socket at this path in the LISTEN state?
 Parameters:
 - Path (filepath): Path to socket
 
