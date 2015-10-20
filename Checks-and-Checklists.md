@@ -248,7 +248,7 @@ Depedencies:
 
 ## network.go
 #### Port
-Description: Is this port open?
+Description: Is this port open? *Caution:* this may not work as expected with ports bound by Docker containers. 
 Parameters:
 - Number (uint16): Port number (decimal)
 
@@ -261,7 +261,7 @@ Dependencies:
 - /proc/net/udp
 
 #### PortTCP
-Description: Is this port open on the TCP protocol?
+Description: Is this port open on the TCP protocol? *Caution:* this may not work as expected with ports bound by Docker containers. 
 Parameters:
 - Number (uint16): Port number (decimal)
 
@@ -272,7 +272,7 @@ Dependencies:
 - /proc/net/tcp
 
 #### PortUDP
-Description: Is this port open on the UDP protocol?
+Description: Is this port open on the UDP protocol? *Caution:* this may not work as expected with ports bound by Docker containers. 
 Parameters:
 - Number (uint16): Port number (decimal)
 
