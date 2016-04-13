@@ -225,7 +225,7 @@ Parameters:
 - Name (string): Kernel parameter to check
 
 Example parameters:
-- TODO
+- "net.ipv6.route.gc_interval", "fs.file-max"
 
 Depedencies:
 - `/sbin/sysctl`
@@ -238,10 +238,10 @@ Parameters:
 - Value (string): Expected value
 
 Example parameters:
-- TODO
+- "default_mimetype"
 
 Depedencies:
-- `php`
+- php
 
 
 ## network.go
@@ -401,29 +401,6 @@ Example parameters:
 Description: Like ResponseMatches, but without SSL certificate validation
 
 ## packages.go
-#### RepoExists
-Description: Is this repo present?
-Parameters:
-- Pakage manager: rpm | dpkg | pacman
-
-- Regexp (regexp): Regexp to match the name of the repo
-
-Example parameters:
-- "base", "firefox-[nN]ightly"
-
-#### RepoExistsURI
-Description: Is a repo with this URI present?
-Parameters:
-- Pakage manager: rpm | dpkg | pacman
-
-- Regexp (regexp): Regexp to match the URI of the repo
-
-Example parameters:
-- "http://my-repo.example.com", "/path/to/repo"
-
-Depedencies:
-- dpkg | pacman
-
 #### PacmanIgnore
 Description: Are upgrades to this package ignored by pacman?
 Parameters:
