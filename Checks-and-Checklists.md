@@ -53,8 +53,6 @@ An example:
 Checks
 ======
 
-
-
 ## docker.go
 #### DockerImage
 Description: Is this Docker image present?
@@ -211,7 +209,7 @@ Depedencies:
 - A configured lm-sensors (namely, `sensors`)
 
 #### Module
-Description: Is this kernel Module installed?
+Description: Is this kernel module installed?
 Parameters:
 - Name (string): Module name
 
@@ -248,7 +246,7 @@ Depedencies:
 
 ## network.go
 #### Port
-Description: Is this port open? *Caution:* this may not work as expected with ports bound by Docker containers. 
+Description: Is this port open?
 Parameters:
 - Number (uint16): Port number (decimal)
 
@@ -261,7 +259,7 @@ Dependencies:
 - /proc/net/udp
 
 #### PortTCP
-Description: Is this port open on the TCP protocol? *Caution:* this may not work as expected with ports bound by Docker containers. 
+Description: Is this port open on the TCP protocol?
 Parameters:
 - Number (uint16): Port number (decimal)
 
@@ -272,7 +270,7 @@ Dependencies:
 - /proc/net/tcp
 
 #### PortUDP
-Description: Is this port open on the UDP protocol? *Caution:* this may not work as expected with ports bound by Docker containers. 
+Description: Is this port open on the UDP protocol?
 Parameters:
 - Number (uint16): Port number (decimal)
 
@@ -446,7 +444,7 @@ Example parameters:
 - node, python, etcd
 
 Depedencies:
-- pacman | dpkg | rpm
+- pacman | dpkg | rpm | apk
 
 
 ## systemctl.go
@@ -544,6 +542,18 @@ Example parameters:
 
 - 95%, 90%, 87%
 
+#### InodeUsage
+Description: Is the inode usage below this percentage?
+Parameters:
+- Filesystem (string): Filesystem as shown by `df -i`
+
+- Percent (int8 percentage): Maximum acceptable percentage used
+
+Example parameters:
+- /dev/sda1, /mnt/my-disk/, tmpfs
+
+- 95%, 90%, 87%
+
 
 ## users-and-groups.go
 #### GroupExists
@@ -562,7 +572,7 @@ Parameters:
 - Group (group name): Name of the group
 
 Example parameters:
-- lb, siddharthist, root, centos
+- siddharthist, siddharthist, root, centos
 
 - sudo, wheel, www, storage
 
@@ -581,67 +591,57 @@ Example parameters:
 #### UserExists
 Description: Does this user exist?
 Parameters:
-- Username/UID (username or UID)
+- Username
 
 Example parameters:
-- lb, root, user, 10
+- siddharthist, root, user, 10
 
 #### UserHasUID
 Description: Does this user have this UID?
 Parameters:
-- Username/UID (username or UID)
+- Username
 
 - Expected UID (UID)
 
 Example parameters:
-- lb, root, user, 10
+- siddharthist, root, user, 10
 
 - 11, 13, 17
 
 #### UserHasGID
 Description: Does this user have this GID?
 Parameters:
-- Username/UID (username or UID)
+- Username
 
 - Expected GID (GID)
 
 Example parameters:
-- lb, root, user, 10
+- siddharthist, root, user, 10
 
 - 11, 13, 17
-
-#### UserHasUsername
-Description: Does this user have this username?
-Parameters:
-- Username/UID (username or UID)
-
-- Expected Username (username)
-
-Example parameters:
-- lb, 0, 12
-
-- lb, root, user
-
-#### UserHasName
-Description: Does this user have this real name?
-Parameters:
-- Username/UID (username or UID)
-
-- Expected real name (string)
-
-Example parameters:
-- lb, root, 0
-
-- langston, steve, brian
 
 #### UserHasHomeDir
 Description: Does this user have this home directory?
 Parameters:
-- Username/UID (username or UID)
+- Username
 
 - Expected home directory (path)
 
 Example parameters:
-- lb, root, 0
+- siddharthist, root, 0
 
-- /home/lb, /root, /mnt/my/custom/dir
+- /home/siddharthist, /root, /mnt/my/custom/dir
+
+
+## zookeeper.go
+#### ZooKeeperRUOK
+Description: Are these Zookeeper servers responding to "ruok" requests?
+Parameters:
+- Timeout (time.Duration): Timeout for server response
+
+- Servers ([]string): List of zookeeper servers
+
+Example parameters:
+- "5s", "20ms", "2h"
+
+- "localhost:2181", "zookeeper.service.consul:2181"
